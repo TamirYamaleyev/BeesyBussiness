@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using UnityEngine;
 
@@ -9,6 +10,9 @@ public class InventoryController : MonoBehaviour
 
     [SerializeField] private float tempHoneyPerSec = 5f;
     [SerializeField] private float cooldown = 1f;
+
+    public event Action<float> OnHoneyChange;
+
     private float timer;
 
     public float HoneyResource => honeyResource;
@@ -33,6 +37,8 @@ public class InventoryController : MonoBehaviour
         }
 
         honeyResource -= amount;
+        OnHoneyChange?.Invoke(honeyResource);
+
         return true;
     }
 
@@ -43,7 +49,9 @@ public class InventoryController : MonoBehaviour
         if (timer <= 0f)
         {
             timer = cooldown;
+
             honeyResource += tempHoneyPerSec;
+            OnHoneyChange?.Invoke(HoneyResource);
         }
     }
 }
