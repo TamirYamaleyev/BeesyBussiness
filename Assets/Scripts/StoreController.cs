@@ -10,10 +10,18 @@ public class StoreController : MonoBehaviour
 
     public void BuyBee()
     {
-        if (!InventoryController.Instance.TryPayHoney(beePrice))
-            return;
+        // can still pay without having space! (if (canShoot) Shoot())
 
-        GameObject bee = Instantiate(beePrefab, beeSpawnPoint);
-        bee.transform.SetParent(beeRoot);
+        if (!InventoryController.Instance.TryPayHoney(beePrice))
+        {
+            Debug.Log("Not Enough Honey");
+            return;
+        }
+
+        if (!NurseryManager.Instance.TryNurseBee())
+        {
+            Debug.Log("No Nurseries Available");
+            return;
+        }
     }
 }
