@@ -28,6 +28,11 @@ public class InventoryController : MonoBehaviour
         Instance = this;
     }
 
+    public void AddHoneyResource(float amount)
+    {
+        honeyResource += amount;
+    }
+
     public bool TryPayHoney(float amount)
     {
         if (honeyResource < amount)

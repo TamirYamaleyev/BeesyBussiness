@@ -10,7 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6762776452601210244}
   - component: {fileID: 3682563982182987056}
+  - component: {fileID: -4085390795593838119}
   - component: {fileID: 976056430475631745}
+  - component: {fileID: 6356414976860813088}
   m_Layer: 0
   m_Name: Bee
   m_TagString: Untagged
@@ -92,6 +94,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &-4085390795593838119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7111532711485668672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65a0491c09a89c54e8bf0d267ff92dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bee
+  beeMovementAi: {fileID: 976056430475631745}
+  beeForagingController: {fileID: 6356414976860813088}
+  sr: {fileID: 3682563982182987056}
 --- !u!114 &976056430475631745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,3 +125,17 @@ MonoBehaviour:
   moveSpeed: 2
   moveRange: 3
   waitTime: 1
+--- !u!114 &6356414976860813088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7111532711485668672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13fa32678dc956c4ea20b58a867d50ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeeForagingController
+  parentScr: {fileID: -4085390795593838119}
+  foragingDuration: 5

@@ -8,7 +8,7 @@ public class NurseryManager : MonoBehaviour
     [SerializeField] private List<NurseryCell> nurseries = new List<NurseryCell>();
     [SerializeField] private float nursingTime = 3f;
 
-    private void Awake()
+    void Awake()
     {
         if (Instance != null && Instance != this)
         {
@@ -39,6 +39,7 @@ public class NurseryManager : MonoBehaviour
                 return nursery;
         }
 
+        Debug.Log("No available nursery cell");
         return null;
     }
 }

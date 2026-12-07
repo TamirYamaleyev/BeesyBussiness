@@ -15,7 +15,8 @@ public class NurseryCell : MonoBehaviour
 
     private void Update()
     {
-        if (!IsNursing) return;
+        if (!IsNursing) 
+            return;
 
         timeRemaining -= Time.deltaTime;
 
@@ -27,6 +28,7 @@ public class NurseryCell : MonoBehaviour
 
             currentEntity = Instantiate(beePrefab, new Vector3(transform.position.x, transform.position.y, 0f), Quaternion.identity);
             currentEntity.transform.SetParent(beeRoot);
+            BeeManager.Instance.AddBee(currentEntity.GetComponent<Bee>());
         }
     }
 
