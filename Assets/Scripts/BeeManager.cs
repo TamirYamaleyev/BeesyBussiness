@@ -1,10 +1,15 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class BeeManager : MonoBehaviour
 {
     [SerializeField] private List<Bee> bees;
+
+    [SerializeField] private TextMeshProUGUI beeCounter;
+    [SerializeField] private string beePrefixText;
+
     public static BeeManager Instance { get; private set; }
 
     void Awake()
@@ -21,6 +26,7 @@ public class BeeManager : MonoBehaviour
     public void AddBee(Bee bee)
     {
         bees.Add(bee);
+        UpdateText();
     }
     
     public Bee GetAvailableBee()
@@ -33,5 +39,10 @@ public class BeeManager : MonoBehaviour
 
         Debug.Log("No available bee");
         return null;
+    }
+
+    private void UpdateText()
+    {
+        beeCounter.text = beePrefixText + bees.Count;
     }
 }

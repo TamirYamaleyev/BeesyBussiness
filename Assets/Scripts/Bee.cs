@@ -7,7 +7,7 @@ public class Bee : MonoBehaviour
 
     [SerializeField] private SpriteRenderer sr;
 
-    private bool isAvailable = true; // isBeesy
+    [SerializeField] private bool isAvailable = true; // isBeesy
     public bool IsAvailable => isAvailable;
 
     public void StartForage()

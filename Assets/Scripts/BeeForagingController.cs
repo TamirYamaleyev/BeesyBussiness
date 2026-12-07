@@ -29,7 +29,7 @@ public class BeeForagingController : MonoBehaviour
     public void StartForaging(float gatheredPollen)
     {
         timeRemaining = foragingDuration;
-        parentScr.SetAvailability(true);
+        parentScr.SetAvailability(false);
         foragingResult = gatheredPollen;
         parentScr.SetInvisible();
         isForaging = true;

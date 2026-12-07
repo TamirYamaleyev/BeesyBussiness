@@ -19,6 +19,10 @@ public class ForagingManager : MonoBehaviour
     public void ForageForPollen()
     {
         Bee availBee = BeeManager.Instance.GetAvailableBee();
+
+        if (availBee == null)
+            return;
+
         Debug.Log("Got bee");
         availBee.StartForage();
     }
