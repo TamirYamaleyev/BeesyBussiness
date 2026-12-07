@@ -10,6 +10,15 @@ public class Bee : MonoBehaviour
     private bool isAvailable = true; // isBeesy
     public bool IsAvailable => isAvailable;
 
+    public void StartForage()
+    {
+        SetAvailability(false);
+        SetInvisible();
+        beeForagingController.StartForaging(ForagingManager.Instance.currentPollenPerForage);
+
+        Debug.Log("started bee forage");
+    }
+
     public void SetAvailability(bool state)
     {
         isAvailable = state;
@@ -23,5 +32,10 @@ public class Bee : MonoBehaviour
     public void SetVisible()
     {
         sr.enabled = true;
+    }
+
+    public void ReturnToMiddle()
+    {
+        transform.position = new Vector3(0, 0, 0);
     }
 }

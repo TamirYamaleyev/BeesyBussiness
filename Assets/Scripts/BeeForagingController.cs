@@ -3,7 +3,7 @@ using UnityEngine;
 public class BeeForagingController : MonoBehaviour
 {
     [SerializeField] private Bee parentScr;
-    [SerializeField] private float foragingDuration = 5f;
+    [SerializeField] private float foragingDuration = 2f;
 
     private float foragingResult;
     private float timeRemaining;
@@ -28,9 +28,11 @@ public class BeeForagingController : MonoBehaviour
 
     public void StartForaging(float gatheredPollen)
     {
+        timeRemaining = foragingDuration;
         parentScr.SetAvailability(true);
         foragingResult = gatheredPollen;
         parentScr.SetInvisible();
+        isForaging = true;
     }
 
     private void ReturnFromForaging()
@@ -38,5 +40,6 @@ public class BeeForagingController : MonoBehaviour
         parentScr.SetAvailability(true);
         InventoryController.Instance.AddHoneyResource(foragingResult);
         parentScr.SetVisible();
+        parentScr.ReturnToMiddle();
     }
 }

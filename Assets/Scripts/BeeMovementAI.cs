@@ -11,8 +11,12 @@ public class BeeMovementAI : MonoBehaviour
     private Vector3 targetPosition;
     private float waitTimer;
 
+    private Camera mainCamera;
+
     private void Start()
     {
+        mainCamera = Camera.main;
+
         targetPosition = transform.position;
         PickNewDestination();
     }
@@ -45,10 +49,18 @@ public class BeeMovementAI : MonoBehaviour
 
     private void PickNewDestination()
     {
+        float distance = Mathf.Abs(mainCamera.transform.position.z - transform.position.z);
+
+        Vector3 screenMin = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, distance));
+        Vector3 screenMax = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, distance));
+
         targetPosition = transform.position + new Vector3(
             Random.Range(-moveRange, moveRange),
             Random.Range(-moveRange, moveRange),
             0f
         );
+
+        targetPosition.x = Mathf.Clamp(targetPosition.x, screenMin.x, screenMax.x);
+        targetPosition.y = Mathf.Clamp(targetPosition.y, screenMin.y, screenMax.y);
     }
 }

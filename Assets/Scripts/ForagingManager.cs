@@ -2,12 +2,24 @@ using UnityEngine;
 
 public class ForagingManager : MonoBehaviour
 {
-    [SerializeField] private float currentPollenPerForage = 100f;
+    public float currentPollenPerForage = 100f;
+    public static ForagingManager Instance { get; private set; }
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     public void ForageForPollen()
     {
         Bee availBee = BeeManager.Instance.GetAvailableBee();
-
-        //availBee.
+        Debug.Log("Got bee");
+        availBee.StartForage();
     }
 }
