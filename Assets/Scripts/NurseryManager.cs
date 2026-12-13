@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -44,8 +43,20 @@ public class NurseryManager : MonoBehaviour
     {
         foreach (NurseryCell nursery in nurseries)
         {
-            if (!nursery.IsNursing)
+            if (nursery == null)
+                continue;
+
+            HiveCellController hiveCell = nursery.GetComponent<HiveCellController>();
+
+            if (hiveCell == null)
+                continue;
+
+            if (hiveCell.IsBuilt &&
+                hiveCell.CellType == HiveCellController.HiveCellType.Breeding &&
+                !nursery.IsNursing)
+            {
                 return nursery;
+            }
         }
 
         return null;

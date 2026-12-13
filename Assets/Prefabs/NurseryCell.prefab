@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4996343972201092825}
   - component: {fileID: 7193428660340428372}
   - component: {fileID: 7039438997397577097}
+  - component: {fileID: 6036553545134276193}
   m_Layer: 5
   m_Name: NurseryCell
   m_TagString: Untagged
@@ -59,15 +60,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8509804, g: 0.57254905, b: 0.5254902, a: 0.5882353}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 2ed771389bed0584e93392d9cc9d477f, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -91,3 +92,18 @@ MonoBehaviour:
   larvaPrefab: {fileID: 2791982853323246231, guid: e396fc0f53aa0ae4c8e2914bd99de959, type: 3}
   beePrefab: {fileID: 7111532711485668672, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
   beeRoot: {fileID: 0}
+  spawnPos: {x: 0, y: 0, z: 0}
+--- !u!114 &6036553545134276193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5916978221265560119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8f2b149a6f7a84cbc082f243bd7c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HiveCellController
+  isStartingCell: 0
+  purchasePrice: 100
