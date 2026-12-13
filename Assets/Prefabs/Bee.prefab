@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6804252387902711805
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7143958659429755404}
+  m_Layer: 0
+  m_Name: CarryPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7143958659429755404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6804252387902711805}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6762776452601210244}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7111532711485668672
 GameObject:
   m_ObjectHideFlags: 0
@@ -13,6 +44,7 @@ GameObject:
   - component: {fileID: -4085390795593838119}
   - component: {fileID: 976056430475631745}
   - component: {fileID: 6356414976860813088}
+  - component: {fileID: 2533834742053059118}
   m_Layer: 0
   m_Name: Bee
   m_TagString: Untagged
@@ -32,7 +64,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7143958659429755404}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3682563982182987056
@@ -109,6 +142,7 @@ MonoBehaviour:
   beeMovementAi: {fileID: 976056430475631745}
   beeForagingController: {fileID: 6356414976860813088}
   sr: {fileID: 3682563982182987056}
+  isAvailable: 1
 --- !u!114 &976056430475631745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,3 +173,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeeForagingController
   parentScr: {fileID: -4085390795593838119}
   foragingDuration: 5
+--- !u!114 &2533834742053059118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7111532711485668672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27dd735fa8e635045a81e3b49947241e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeeNursingController
+  moveSpeed: 3
+  interactionDistance: 0.2
+  moveAi: {fileID: 976056430475631745}
+  carryPoint: {fileID: 7143958659429755404}

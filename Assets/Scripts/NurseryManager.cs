@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,12 +24,20 @@ public class NurseryManager : MonoBehaviour
     {
         NurseryCell nursery = PickNursery();
 
-        if (nursery == null) 
+        if (nursery == null)
             return false;
 
         nursery.StartNursing(nursingTime);
 
         return true;
+    }
+
+    public bool TryNurseBee(NurseryCell nursery, GameObject larva)
+    {
+        if (nursery == null || larva == null || nursery.IsNursing)
+            return false;
+
+        return nursery.StartNursing(larva, nursingTime);
     }
 
     public NurseryCell PickNursery()
@@ -39,7 +48,6 @@ public class NurseryManager : MonoBehaviour
                 return nursery;
         }
 
-        Debug.Log("No available nursery cell");
         return null;
     }
 }

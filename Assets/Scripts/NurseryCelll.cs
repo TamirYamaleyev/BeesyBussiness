@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class NurseryCell : MonoBehaviour
@@ -5,7 +6,6 @@ public class NurseryCell : MonoBehaviour
     [SerializeField] private GameObject larvaPrefab;
     [SerializeField] private GameObject beePrefab;
     [SerializeField] private Transform beeRoot;
-
     [SerializeField] private Vector3 spawnPos;
 
     private GameObject currentEntity;
@@ -15,7 +15,7 @@ public class NurseryCell : MonoBehaviour
 
     private void Update()
     {
-        if (!IsNursing) 
+        if (!IsNursing)
             return;
 
         timeRemaining -= Time.deltaTime;
@@ -26,8 +26,13 @@ public class NurseryCell : MonoBehaviour
 
             Destroy(currentEntity);
 
-            currentEntity = Instantiate(beePrefab, new Vector3(transform.position.x, transform.position.y, 0f), Quaternion.identity);
-            currentEntity.transform.SetParent(beeRoot);
+            currentEntity = Instantiate(
+                beePrefab,
+                new Vector3(transform.position.x, transform.position.y, 0f),
+                Quaternion.identity,
+                beeRoot
+            );
+
             BeeManager.Instance.AddBee(currentEntity.GetComponent<Bee>());
         }
     }
@@ -40,7 +45,36 @@ public class NurseryCell : MonoBehaviour
         IsNursing = true;
         timeRemaining = nursingTime;
 
-        currentEntity = Instantiate(larvaPrefab, new Vector3(transform.position.x, transform.position.y, 0f), Quaternion.identity);
-        currentEntity.transform.SetParent(beeRoot);
+        currentEntity = Instantiate(
+            larvaPrefab,
+            transform.position,
+            Quaternion.identity,
+            beeRoot
+        );
+
+        currentEntity.transform.position = new Vector3(
+            transform.position.x,
+            transform.position.y,
+            0f
+        );
+    }
+
+    public bool StartNursing(GameObject larva, float nursingTime)
+    {
+        if (IsNursing || larva == null)
+            return false;
+
+        IsNursing = true;
+        timeRemaining = nursingTime;
+
+        currentEntity = larva;
+        currentEntity.transform.SetParent(beeRoot, true);
+        currentEntity.transform.position = new Vector3(
+            transform.position.x,
+            transform.position.y,
+            0f
+        );
+
+        return true;
     }
 }

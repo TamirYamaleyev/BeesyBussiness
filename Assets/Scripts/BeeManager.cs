@@ -1,4 +1,4 @@
-using NUnit.Framework;
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -6,6 +6,7 @@ using UnityEngine;
 public class BeeManager : MonoBehaviour
 {
     [SerializeField] private List<Bee> bees;
+    [SerializeField] private List<GameObject> larvae;
 
     [SerializeField] private TextMeshProUGUI beeCounter;
     [SerializeField] private string beePrefixText;
@@ -23,12 +24,38 @@ public class BeeManager : MonoBehaviour
         Instance = this;
     }
 
+    public GameObject GetLarva()
+    {
+        for (int i = 0; i < larvae.Count; i++)
+        {
+            if (larvae[i] == null)
+            {
+                larvae.RemoveAt(i);
+                i--;
+                continue;
+            }
+
+            GameObject larva = larvae[i];
+            larvae.RemoveAt(i);
+
+            return larva;
+        }
+
+        return null;
+    }
+
     public void AddBee(Bee bee)
     {
         bees.Add(bee);
         UpdateText();
     }
-    
+
+    public void AddLarva(GameObject larva)
+    {
+        if (larva != null && !larvae.Contains(larva))
+            larvae.Add(larva);
+    }
+
     public Bee GetAvailableBee()
     {
         foreach (var bee in bees)
