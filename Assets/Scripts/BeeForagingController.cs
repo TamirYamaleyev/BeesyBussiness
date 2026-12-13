@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class BeeForagingController : MonoBehaviour
@@ -10,6 +11,7 @@ public class BeeForagingController : MonoBehaviour
     private bool isForaging = false;
 
     public bool IsForaging => isForaging;
+    public float NectarCargo => foragingResult;
 
     void Update()
     {
@@ -21,25 +23,35 @@ public class BeeForagingController : MonoBehaviour
         if (timeRemaining <= 0)
         {
             isForaging = false;
-
             ReturnFromForaging();
         }
     }
 
-    public void StartForaging(float gatheredPollen)
+    public void StartForaging(float gatheredNectar)
     {
         timeRemaining = foragingDuration;
         parentScr.SetAvailability(false);
-        foragingResult = gatheredPollen;
+
+        foragingResult = gatheredNectar;
+
         parentScr.SetInvisible();
         isForaging = true;
     }
 
     private void ReturnFromForaging()
     {
-        parentScr.SetAvailability(true);
-        InventoryController.Instance.AddHoneyResource(foragingResult);
         parentScr.SetVisible();
         parentScr.ReturnToMiddle();
+
+        // The bee is carrying nectar now.
+        // It will become available again after delivering it.
+    }
+
+    public float CollectNectar()
+    {
+        float nectar = foragingResult;
+        foragingResult = 0f;
+
+        return nectar;
     }
 }
