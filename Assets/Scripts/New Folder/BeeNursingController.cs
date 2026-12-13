@@ -7,6 +7,7 @@ public class BeeNursingController : MonoBehaviour
     [SerializeField] private float interactionDistance = 0.2f;
     [SerializeField] private BeeMovementAI moveAi;
     [SerializeField] private Transform carryPoint;
+    [SerializeField] private Bee bee;
 
     private GameObject larva;
     private NurseryCell nursingCell;
@@ -14,6 +15,10 @@ public class BeeNursingController : MonoBehaviour
 
     private void Update()
     {
+        // Do not start a nursing task while unavailable.
+        if (!carryingLarva && !bee.IsAvailable)
+            return;
+
         if (!carryingLarva)
         {
             if (larva == null)
@@ -44,19 +49,24 @@ public class BeeNursingController : MonoBehaviour
         {
             if (!carryingLarva)
             {
+                // Pick up larva
                 larva.transform.SetParent(carryPoint);
                 larva.transform.localPosition = Vector3.zero;
 
                 carryingLarva = true;
+                bee.SetAvailability(false);
+
                 return;
             }
 
+            // Deliver larva
             if (NurseryManager.Instance.TryNurseBee(nursingCell, larva))
             {
                 larva = null;
                 nursingCell = null;
                 carryingLarva = false;
 
+                bee.SetAvailability(true);
                 moveAi.enabled = true;
             }
 

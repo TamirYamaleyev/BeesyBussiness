@@ -189,3 +189,4 @@ MonoBehaviour:
   interactionDistance: 0.2
   moveAi: {fileID: 976056430475631745}
   carryPoint: {fileID: 7143958659429755404}
+  bee: {fileID: -4085390795593838119}
