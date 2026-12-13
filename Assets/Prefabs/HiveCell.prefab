@@ -126,3 +126,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoneyCellController
   conversionTime: 5
   honeyPerNectar: 1
+  honeyPrefab: {fileID: 3722439769261194496, guid: 76fce7ad0691fd64ab1186938ca7bec0, type: 3}

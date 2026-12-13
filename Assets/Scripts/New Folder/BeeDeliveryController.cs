@@ -37,7 +37,8 @@ public class BeeDeliveryController : MonoBehaviour
     {
         if (targetHoneyCell == null)
         {
-            if (foragingController.IsForaging || foragingController.NectarCargo <= 0f)
+            if (foragingController.IsForaging ||
+                foragingController.NectarCargo <= 0f)
                 return;
 
             movementAI.enabled = false;
@@ -90,13 +91,10 @@ public class BeeDeliveryController : MonoBehaviour
     {
         float nectar = foragingController.CollectNectar();
 
-        if (targetHoneyCell.DepositNectar(nectar))
+        if (targetHoneyCell.DepositNectar(nectar, bee))
         {
             targetHoneyCell = null;
             targetHiveCell = null;
-
-            bee.SetAvailability(true);
-            movementAI.enabled = true;
         }
     }
 }
