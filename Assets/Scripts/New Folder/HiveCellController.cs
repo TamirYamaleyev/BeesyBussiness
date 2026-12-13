@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class HiveCellController : MonoBehaviour, IPointerClickHandler
 {
@@ -22,6 +23,9 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
     [Header("Cell Settings")]
     [SerializeField] private bool isStartingCell;
     [SerializeField] private float purchasePrice = 100f;
+    [SerializeField] private Image cellImage;
+
+    private Color originalColor;
 
     public HiveCellState State { get; private set; }
     public HiveCellType CellType { get; private set; }
@@ -31,6 +35,15 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
     public bool IsPurchasedOrBuilt =>
         State == HiveCellState.Purchased ||
         State == HiveCellState.Built;
+
+    private void Awake()
+    {
+        if (cellImage == null)
+            cellImage = GetComponent<Image>();
+
+        if (cellImage != null)
+            originalColor = cellImage.color;
+    }
 
     private void Start()
     {
@@ -44,6 +57,8 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
             State = HiveCellState.Locked;
             CellType = HiveCellType.None;
         }
+
+        UpdateVisuals();
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -65,7 +80,7 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
 
         if (!IsConnectedToBuiltCell())
         {
-            Debug.Log("This cell must be connected to a built cell.");
+            Debug.Log("This cell must be connected to another purchased cell.");
             return;
         }
 
@@ -76,6 +91,8 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
         }
 
         State = HiveCellState.Purchased;
+
+        UpdateVisuals();
 
         Debug.Log("Cell purchased.");
     }
@@ -128,14 +145,20 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
             return;
 
         if (CellType == HiveCellType.Breeding)
-        {
             CellType = HiveCellType.Honey;
-        }
         else
-        {
             CellType = HiveCellType.Breeding;
-        }
 
         Debug.Log("Cell type selected: " + CellType);
+    }
+
+    private void UpdateVisuals()
+    {
+        if (cellImage == null)
+            return;
+
+        cellImage.color = State == HiveCellState.Locked
+            ? Color.gray
+            : originalColor;
     }
 }

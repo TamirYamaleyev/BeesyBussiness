@@ -4180,7 +4180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6036553545134276193, guid: 1cf3fd511030a6c4da62664deec79b44, type: 3}
       propertyPath: isStartingCell
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6036553545134276193, guid: 1cf3fd511030a6c4da62664deec79b44, type: 3}
       propertyPath: neighboringCells.Array.size
