@@ -25,7 +25,13 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float purchasePrice = 100f;
     [SerializeField] private Image cellImage;
 
+    [Header("Cell Colors")]
+    [SerializeField] private Color lockedColor = Color.gray;
+    [SerializeField] private Color breedingColor = new Color(0.4f, 0.7f, 1f);
+    [SerializeField] private Color honeyColor = new Color(1f, 0.8f, 0.3f);
+
     private Color originalColor;
+    private bool constructionConfirmed;
 
     public HiveCellState State { get; private set; }
     public HiveCellType CellType { get; private set; }
@@ -65,7 +71,10 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            TryPurchase();
+            if (State == HiveCellState.Locked)
+                TryPurchase();
+            else if (State == HiveCellState.Purchased)
+                ConfirmConstruction();
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
@@ -91,10 +100,9 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
         }
 
         State = HiveCellState.Purchased;
-
         UpdateVisuals();
 
-        Debug.Log("Cell purchased.");
+        Debug.Log("Cell purchased. Right-click to select its type.");
     }
 
     private bool IsConnectedToBuiltCell()
@@ -141,7 +149,7 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
 
     private void ChooseCellType()
     {
-        if (State != HiveCellState.Purchased)
+        if (State != HiveCellState.Purchased || constructionConfirmed)
             return;
 
         if (CellType == HiveCellType.Breeding)
@@ -149,7 +157,74 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
         else
             CellType = HiveCellType.Breeding;
 
-        Debug.Log("Cell type selected: " + CellType);
+        UpdateVisuals();
+
+        Debug.Log("Selected cell type: " + CellType +
+                  ". Left-click to confirm construction.");
+    }
+
+    private void ConfirmConstruction()
+    {
+        if (CellType == HiveCellType.None)
+        {
+            Debug.Log("Select a cell type first.");
+            return;
+        }
+
+        if (constructionConfirmed)
+            return;
+
+        constructionConfirmed = true;
+
+        Debug.Log("Construction confirmed for: " + CellType);
+    }
+
+    public bool TryStartConstruction()
+    {
+        if (State != HiveCellState.Purchased ||
+            CellType == HiveCellType.None ||
+            !constructionConfirmed)
+            return false;
+
+        State = HiveCellState.UnderConstruction;
+        UpdateVisuals();
+
+        return true;
+    }
+
+    public void CompleteConstruction()
+    {
+        if (State != HiveCellState.UnderConstruction)
+            return;
+
+        State = HiveCellState.Built;
+        UpdateVisuals();
+
+        Debug.Log("Cell construction completed: " + CellType);
+    }
+
+    public Vector3 GetWorldPosition(Camera worldCamera)
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+
+        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : canvas.worldCamera;
+
+        Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(
+            uiCamera,
+            transform.position
+        );
+
+        float cameraDistance = Mathf.Abs(worldCamera.transform.position.z);
+
+        Vector3 worldPosition = worldCamera.ScreenToWorldPoint(
+            new Vector3(screenPosition.x, screenPosition.y, cameraDistance)
+        );
+
+        worldPosition.z = 0f;
+
+        return worldPosition;
     }
 
     private void UpdateVisuals()
@@ -157,8 +232,28 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
         if (cellImage == null)
             return;
 
-        cellImage.color = State == HiveCellState.Locked
-            ? Color.gray
-            : originalColor;
+        switch (State)
+        {
+            case HiveCellState.Locked:
+                cellImage.color = lockedColor;
+                break;
+
+            default:
+                switch (CellType)
+                {
+                    case HiveCellType.Breeding:
+                        cellImage.color = breedingColor;
+                        break;
+
+                    case HiveCellType.Honey:
+                        cellImage.color = honeyColor;
+                        break;
+
+                    default:
+                        cellImage.color = originalColor;
+                        break;
+                }
+                break;
+        }
     }
 }
