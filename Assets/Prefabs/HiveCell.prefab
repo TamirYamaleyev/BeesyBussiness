@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 7193428660340428372}
   - component: {fileID: 7039438997397577097}
   - component: {fileID: 6036553545134276193}
+  - component: {fileID: 7614697740829128185}
   m_Layer: 5
-  m_Name: NurseryCell
+  m_Name: HiveCell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107,3 +108,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HiveCellController
   isStartingCell: 0
   purchasePrice: 100
+  cellImage: {fileID: 0}
+  lockedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  breedingColor: {r: 0.4, g: 0.7, b: 1, a: 1}
+  honeyColor: {r: 1, g: 0.8, b: 0.3, a: 1}
+--- !u!114 &7614697740829128185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5916978221265560119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac910da79c01cab49ab9814d603ea4f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneyCellController
+  conversionTime: 5
+  honeyPerNectar: 1

@@ -253,6 +253,37 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4745269824250300511, guid: 1cf3fd511030a6c4da62664deec79b44, type: 3}
   m_PrefabInstance: {fileID: 54936754}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &69208987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 69208988}
+  m_Layer: 0
+  m_Name: PollenDropPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &69208988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69208987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.59, y: -1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1682326936}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &79260413
 GameObject:
   m_ObjectHideFlags: 0
@@ -2995,7 +3026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeeProductionManager
   larvaPrefab: {fileID: 2791982853323246231, guid: e396fc0f53aa0ae4c8e2914bd99de959, type: 3}
   queenPosition: {fileID: 448362251}
-  spawnFrequency: 2
+  spawnFrequency: 10
   canSpawn: 1
 --- !u!1001 &438894464
 PrefabInstance:
@@ -8444,7 +8475,7 @@ MonoBehaviour:
   - {fileID: 1391022432}
   - {fileID: 1400141713}
   - {fileID: 1330354885}
-  nursingTime: 1
+  nursingTime: 5
 --- !u!4 &1616513100
 Transform:
   m_ObjectHideFlags: 0
@@ -8502,6 +8533,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 913928970}
+  - {fileID: 69208988}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1682326937
@@ -8817,6 +8849,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 913928970}
     m_Modifications:
+    - target: {fileID: -8144098108343175139, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356414976860813088, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
+      propertyPath: pollenDropPoint
+      value: 
+      objectReference: {fileID: 69208988}
     - target: {fileID: 6762776452601210244, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.03
@@ -8860,6 +8900,10 @@ PrefabInstance:
     - target: {fileID: 7111532711485668672, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
       propertyPath: m_Name
       value: Bee
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143958659429755404, guid: cd2260f6de5405e439bf1ff8d5b1a616, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
