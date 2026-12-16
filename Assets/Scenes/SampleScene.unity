@@ -3026,7 +3026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeeProductionManager
   larvaPrefab: {fileID: 2791982853323246231, guid: e396fc0f53aa0ae4c8e2914bd99de959, type: 3}
   queenPosition: {fileID: 448362251}
-  spawnFrequency: 10
+  spawnFrequency: 1
   canSpawn: 1
 --- !u!1001 &438894464
 PrefabInstance:
@@ -8748,7 +8748,7 @@ MonoBehaviour:
   - {fileID: 1391022432}
   - {fileID: 1400141713}
   - {fileID: 1330354885}
-  nursingTime: 5
+  nursingTime: 1
 --- !u!4 &1616513100
 Transform:
   m_ObjectHideFlags: 0
