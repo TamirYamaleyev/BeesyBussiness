@@ -9,9 +9,15 @@ public class Bee : MonoBehaviour
 
     [SerializeField] private bool isAvailable = true; // isBeesy
     public bool IsAvailable => isAvailable;
+    public bool CanStartForage => isAvailable && beeForagingController != null &&
+        beeForagingController.CanStartForaging;
 
     public void StartForage()
     {
+        if (!CanStartForage ||
+            ForagingManager.Instance == null || ForagingManager.Instance.currentPollenPerForage <= 0f)
+            return;
+
         SetAvailability(false);
         SetInvisible();
         beeForagingController.StartForaging(ForagingManager.Instance.currentPollenPerForage);

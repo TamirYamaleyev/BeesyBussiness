@@ -16,6 +16,7 @@ public class HoneyCellController : MonoBehaviour
     private float timeRemaining;
 
     private bool isDeliveryReserved;
+    private Bee deliveryReservedBy;
     private bool isConverting;
     private bool honeyReady;
 
@@ -51,7 +52,12 @@ public class HoneyCellController : MonoBehaviour
 
     public bool TryReserveDelivery()
     {
-        if (hiveCell == null ||
+        return TryReserveDelivery(null);
+    }
+
+    public bool TryReserveDelivery(Bee bee)
+    {
+        if (!isActiveAndEnabled || hiveCell == null ||
             !hiveCell.IsBuilt ||
             hiveCell.CellType != HiveCellController.HiveCellType.Honey ||
             isDeliveryReserved ||
@@ -63,12 +69,23 @@ public class HoneyCellController : MonoBehaviour
         }
 
         isDeliveryReserved = true;
+        deliveryReservedBy = bee;
         return true;
+    }
+
+    public void CancelDeliveryReservation(Bee bee)
+    {
+        if (isDeliveryReserved && deliveryReservedBy == bee)
+        {
+            isDeliveryReserved = false;
+            deliveryReservedBy = null;
+        }
     }
 
     public bool DepositNectar(float amount, Bee bee)
     {
-        if (!isDeliveryReserved || amount <= 0f)
+        if (!isActiveAndEnabled || !isDeliveryReserved || amount <= 0f ||
+            (deliveryReservedBy != null && deliveryReservedBy != bee))
             return false;
 
         nectarAmount += amount;
@@ -79,6 +96,7 @@ public class HoneyCellController : MonoBehaviour
             waitingBeeMovement = waitingBee.GetComponent<BeeMovementAI>();
 
         isDeliveryReserved = false;
+        deliveryReservedBy = null;
         isConverting = true;
         timeRemaining = conversionTime;
 
@@ -136,6 +154,13 @@ public class HoneyCellController : MonoBehaviour
 
         waitingBee = null;
         waitingBeeMovement = null;
+    }
+
+    private void OnDisable()
+    {
+        isDeliveryReserved = false;
+        deliveryReservedBy = null;
+        ReleaseBee();
     }
 
     public void CollectHoney(float amount)

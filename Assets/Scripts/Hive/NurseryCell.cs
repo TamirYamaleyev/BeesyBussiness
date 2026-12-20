@@ -12,6 +12,30 @@ public class NurseryCell : MonoBehaviour
     private float timeRemaining;
 
     public bool IsNursing { get; private set; }
+    private Bee reservedBy;
+    public bool IsReserved => reservedBy != null;
+    public bool CanProduceBee => beePrefab != null && beePrefab.GetComponent<Bee>() != null;
+
+    public bool TryReserve(Bee bee)
+    {
+        if (bee == null || IsNursing || IsReserved)
+            return false;
+
+        reservedBy = bee;
+        return true;
+    }
+
+    public void ReleaseReservation(Bee bee)
+    {
+        if (reservedBy == bee)
+            reservedBy = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (NurseryManager.Instance != null)
+            NurseryManager.Instance.UnregisterNursery(this);
+    }
 
     private void Update()
     {
@@ -39,8 +63,13 @@ public class NurseryCell : MonoBehaviour
 
     public void StartNursing(float nursingTime)
     {
-        if (IsNursing)
-            return;
+        TryStartNursing(nursingTime);
+    }
+
+    public bool TryStartNursing(float nursingTime)
+    {
+        if (IsNursing || IsReserved || !CanProduceBee || larvaPrefab == null)
+            return false;
 
         IsNursing = true;
         timeRemaining = nursingTime;
@@ -57,11 +86,12 @@ public class NurseryCell : MonoBehaviour
             transform.position.y,
             0f
         );
+        return true;
     }
 
     public bool StartNursing(GameObject larva, float nursingTime)
     {
-        if (IsNursing || larva == null)
+        if (IsNursing || IsReserved || !CanProduceBee || larva == null)
             return false;
 
         IsNursing = true;

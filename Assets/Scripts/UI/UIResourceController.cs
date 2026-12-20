@@ -10,12 +10,17 @@ public class UIResourceController : MonoBehaviour
 
     private void OnEnable()
     {
+        if (inventoryController == null)
+            return;
+
         inventoryController.OnHoneyChange += UpdateText;
+        UpdateText(inventoryController.HoneyResource);
     }
 
     private void OnDisable()
     {
-        inventoryController.OnHoneyChange -= UpdateText;   
+        if (inventoryController != null)
+            inventoryController.OnHoneyChange -= UpdateText;
     }
 
     private void UpdateText(float currentHoney)

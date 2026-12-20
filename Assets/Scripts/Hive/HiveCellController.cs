@@ -66,6 +66,13 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
         }
 
         UpdateVisuals();
+        RegisterBuiltNursery();
+    }
+
+    private void RegisterBuiltNursery()
+    {
+        if (IsBuilt && CellType == HiveCellType.Breeding && NurseryManager.Instance != null)
+            NurseryManager.Instance.RegisterNursery(GetComponent<NurseryCell>());
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -200,8 +207,18 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
 
         State = HiveCellState.Built;
         UpdateVisuals();
+        RegisterBuiltNursery();
 
         Debug.Log("Cell construction completed: " + CellType);
+    }
+
+    public void CancelConstruction()
+    {
+        if (State != HiveCellState.UnderConstruction)
+            return;
+
+        State = HiveCellState.Purchased;
+        UpdateVisuals();
     }
 
     public Vector3 GetWorldPosition(Camera worldCamera)

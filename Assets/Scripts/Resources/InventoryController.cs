@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using UnityEngine;
 
 public class InventoryController : MonoBehaviour
@@ -30,11 +29,18 @@ public class InventoryController : MonoBehaviour
 
     public void AddHoneyResource(float amount)
     {
+        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount))
+            return;
+
         honeyResource += amount;
+        OnHoneyChange?.Invoke(honeyResource);
     }
 
     public bool TryPayHoney(float amount)
     {
+        if (amount < 0f || float.IsNaN(amount) || float.IsInfinity(amount))
+            return false;
+
         if (honeyResource < amount)
         {
             Debug.Log("Cant afford");
@@ -49,14 +55,17 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
+        if (cooldown <= 0f || tempHoneyPerSec <= 0f)
+            return;
+
         timer -= Time.deltaTime;
 
         if (timer <= 0f)
         {
-            timer = cooldown;
-
-            honeyResource += tempHoneyPerSec;
-            OnHoneyChange?.Invoke(HoneyResource);
+            // Keep the initial payment and account for elapsed intervals.
+            int intervals = Mathf.FloorToInt(-timer / cooldown) + 1;
+            timer += intervals * cooldown;
+            AddHoneyResource(tempHoneyPerSec * intervals);
         }
     }
 }

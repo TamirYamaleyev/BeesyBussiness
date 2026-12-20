@@ -14,6 +14,7 @@ public class BeeConstructionController : MonoBehaviour
     private HiveCellController targetCell;
     private float constructionTimer;
     private bool isConstructing;
+    private bool hasConstruction;
 
     private Camera mainCamera;
 
@@ -33,9 +34,18 @@ public class BeeConstructionController : MonoBehaviour
 
     private void Update()
     {
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        if (hasConstruction && (targetCell == null || !targetCell.isActiveAndEnabled || mainCamera == null))
+        {
+            CancelConstruction();
+            return;
+        }
+
         if (targetCell == null)
         {
-            if (!bee.IsAvailable)
+            if (!bee.IsAvailable || mainCamera == null)
                 return;
 
             FindConstructionTarget();
@@ -65,6 +75,7 @@ public class BeeConstructionController : MonoBehaviour
             if (cell.TryStartConstruction())
             {
                 targetCell = cell;
+                hasConstruction = true;
 
                 bee.SetAvailability(false);
                 movementAI.enabled = false;
@@ -100,10 +111,30 @@ public class BeeConstructionController : MonoBehaviour
             targetCell.CompleteConstruction();
 
             targetCell = null;
+            hasConstruction = false;
             isConstructing = false;
 
             bee.SetAvailability(true);
             movementAI.enabled = true;
         }
+    }
+
+    private void CancelConstruction()
+    {
+        if (targetCell != null)
+            targetCell.CancelConstruction();
+        targetCell = null;
+        hasConstruction = false;
+        isConstructing = false;
+        if (bee != null)
+            bee.SetAvailability(true);
+        if (movementAI != null)
+            movementAI.enabled = true;
+    }
+
+    private void OnDisable()
+    {
+        if (hasConstruction)
+            CancelConstruction();
     }
 }

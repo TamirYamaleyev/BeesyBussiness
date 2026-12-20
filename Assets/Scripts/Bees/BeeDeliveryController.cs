@@ -13,6 +13,8 @@ public class BeeDeliveryController : MonoBehaviour
 
     private HoneyCellController targetHoneyCell;
     private HiveCellController targetHiveCell;
+    private bool hasDelivery;
+    private bool resumeDelivery;
 
     private Camera mainCamera;
 
@@ -35,15 +37,38 @@ public class BeeDeliveryController : MonoBehaviour
 
     private void Update()
     {
+        if (resumeDelivery)
+        {
+            if (foragingController.NectarCargo <= 0f)
+                resumeDelivery = false;
+            else if (!bee.IsAvailable)
+                return;
+        }
+
+        if (hasDelivery && (targetHoneyCell == null || !targetHoneyCell.isActiveAndEnabled ||
+            targetHiveCell == null || mainCamera == null))
+        {
+            CancelDelivery();
+            return;
+        }
+
         if (targetHoneyCell == null)
         {
-            if (foragingController.IsForaging ||
-                foragingController.NectarCargo <= 0f)
+            if (mainCamera == null)
+                mainCamera = Camera.main;
+
+            if (foragingController.IsForaging || foragingController.NectarCargo <= 0f)
                 return;
 
-            movementAI.enabled = false;
+            if (mainCamera == null)
+            {
+                PauseDelivery();
+                return;
+            }
 
             FindHoneyCell();
+            if (targetHoneyCell == null)
+                PauseDelivery();
             return;
         }
 
@@ -60,11 +85,17 @@ public class BeeDeliveryController : MonoBehaviour
             if (cell == null)
                 continue;
 
-            if (cell.TryReserveDelivery())
+            if (cell.TryReserveDelivery(bee))
             {
                 targetHoneyCell = cell;
                 targetHiveCell = cell.GetComponent<HiveCellController>();
-
+                hasDelivery = true;
+                if (resumeDelivery)
+                {
+                    bee.SetAvailability(false);
+                    resumeDelivery = false;
+                }
+                movementAI.enabled = false;
                 return;
             }
         }
@@ -89,12 +120,47 @@ public class BeeDeliveryController : MonoBehaviour
 
     private void DeliverNectar()
     {
-        float nectar = foragingController.CollectNectar();
-
-        if (targetHoneyCell.DepositNectar(nectar, bee))
+        if (targetHoneyCell.DepositNectar(foragingController.NectarCargo, bee))
         {
+            foragingController.CollectNectar();
             targetHoneyCell = null;
             targetHiveCell = null;
+            hasDelivery = false;
+        }
+        else
+            CancelDelivery();
+    }
+
+    private void CancelDelivery()
+    {
+        if (targetHoneyCell != null)
+            targetHoneyCell.CancelDeliveryReservation(bee);
+        targetHoneyCell = null;
+        targetHiveCell = null;
+        hasDelivery = false;
+        if (movementAI != null)
+            movementAI.enabled = true;
+        PauseDelivery();
+    }
+
+    private void PauseDelivery()
+    {
+        if (bee != null && foragingController != null && foragingController.NectarCargo > 0f)
+        {
+            resumeDelivery = true;
+            bee.SetAvailability(true);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (hasDelivery)
+            CancelDelivery();
+
+        if (!resumeDelivery && bee != null && foragingController != null &&
+            !foragingController.IsForaging && foragingController.NectarCargo > 0f)
+        {
+            PauseDelivery();
         }
     }
 }

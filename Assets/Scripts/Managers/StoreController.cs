@@ -10,7 +10,12 @@ public class StoreController : MonoBehaviour
 
     public void BuyBee()
     {
-        // can still pay without having space! (if (canShoot) Shoot())
+        if (InventoryController.Instance == null || NurseryManager.Instance == null ||
+            NurseryManager.Instance.PickNursery() == null)
+        {
+            Debug.Log("No Nurseries Available");
+            return;
+        }
 
         if (!InventoryController.Instance.TryPayHoney(beePrice))
         {
@@ -20,6 +25,7 @@ public class StoreController : MonoBehaviour
 
         if (!NurseryManager.Instance.TryNurseBee())
         {
+            InventoryController.Instance.AddHoneyResource(beePrice);
             Debug.Log("No Nurseries Available");
             return;
         }

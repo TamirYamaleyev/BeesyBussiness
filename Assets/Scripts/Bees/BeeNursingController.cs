@@ -12,29 +12,51 @@ public class BeeNursingController : MonoBehaviour
     private GameObject larva;
     private NurseryCell nursingCell;
     private bool carryingLarva;
+    private bool hasNursingTask;
 
     private void Update()
     {
-        // Do not start a nursing task while unavailable.
-        if (!carryingLarva && !bee.IsAvailable)
-            return;
-
-        if (!carryingLarva)
+        if (hasNursingTask && (nursingCell == null || !nursingCell.isActiveAndEnabled ||
+            nursingCell.IsNursing || larva == null || NurseryManager.Instance == null))
         {
-            if (larva == null)
-                larva = BeeManager.Instance.GetLarva();
-
-            if (larva == null)
-                return;
-
-            if (nursingCell == null)
-                nursingCell = NurseryManager.Instance.PickNursery();
-
-            if (nursingCell == null)
-                return;
+            CancelNursing();
+            return;
         }
 
-        moveAi.enabled = false;
+        if (nursingCell == null)
+        {
+            if (larva != null)
+            {
+                CancelNursing();
+                return;
+            }
+
+            if (!bee.IsAvailable ||
+                BeeManager.Instance == null || NurseryManager.Instance == null)
+                return;
+
+            NurseryCell nursery = NurseryManager.Instance.PickNursery();
+            if (nursery == null || !nursery.TryReserve(bee))
+                return;
+
+            larva = BeeManager.Instance.GetLarva();
+            if (larva == null)
+            {
+                nursery.ReleaseReservation(bee);
+                return;
+            }
+
+            nursingCell = nursery;
+            hasNursingTask = true;
+            bee.SetAvailability(false);
+            moveAi.enabled = false;
+        }
+
+        if (larva == null)
+        {
+            CancelNursing();
+            return;
+        }
 
         Transform target = carryingLarva
             ? nursingCell.transform
@@ -54,20 +76,24 @@ public class BeeNursingController : MonoBehaviour
                 larva.transform.localPosition = Vector3.zero;
 
                 carryingLarva = true;
-                bee.SetAvailability(false);
-
                 return;
             }
 
             // Deliver larva
+            nursingCell.ReleaseReservation(bee);
             if (NurseryManager.Instance.TryNurseBee(nursingCell, larva))
             {
                 larva = null;
                 nursingCell = null;
                 carryingLarva = false;
+                hasNursingTask = false;
 
                 bee.SetAvailability(true);
                 moveAi.enabled = true;
+            }
+            else
+            {
+                CancelNursing();
             }
 
             return;
@@ -78,5 +104,34 @@ public class BeeNursingController : MonoBehaviour
             targetPosition,
             moveSpeed * Time.deltaTime
         );
+    }
+
+    private void CancelNursing()
+    {
+        if (nursingCell != null)
+            nursingCell.ReleaseReservation(bee);
+
+        if (larva != null)
+        {
+            if (carryingLarva)
+                larva.transform.SetParent(null, true);
+            if (BeeManager.Instance != null)
+                BeeManager.Instance.AddLarva(larva);
+        }
+
+        larva = null;
+        nursingCell = null;
+        carryingLarva = false;
+        hasNursingTask = false;
+        if (bee != null)
+            bee.SetAvailability(true);
+        if (moveAi != null)
+            moveAi.enabled = true;
+    }
+
+    private void OnDisable()
+    {
+        if (hasNursingTask)
+            CancelNursing();
     }
 }

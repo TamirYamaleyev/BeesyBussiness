@@ -19,6 +19,17 @@ public class NurseryManager : MonoBehaviour
         Instance = this;
     }
 
+    public void RegisterNursery(NurseryCell nursery)
+    {
+        if (nursery != null && !nurseries.Contains(nursery))
+            nurseries.Add(nursery);
+    }
+
+    public void UnregisterNursery(NurseryCell nursery)
+    {
+        nurseries.Remove(nursery);
+    }
+
     public bool TryNurseBee()
     {
         NurseryCell nursery = PickNursery();
@@ -26,14 +37,17 @@ public class NurseryManager : MonoBehaviour
         if (nursery == null)
             return false;
 
-        nursery.StartNursing(nursingTime);
-
-        return true;
+        return nursery.TryStartNursing(nursingTime);
     }
 
     public bool TryNurseBee(NurseryCell nursery, GameObject larva)
     {
-        if (nursery == null || larva == null || nursery.IsNursing)
+        if (nursery == null || !nursery.isActiveAndEnabled || larva == null ||
+            nursery.IsNursing || nursery.IsReserved)
+            return false;
+
+        HiveCellController cell = nursery.GetComponent<HiveCellController>();
+        if (cell == null || !cell.IsBuilt || cell.CellType != HiveCellController.HiveCellType.Breeding)
             return false;
 
         return nursery.StartNursing(larva, nursingTime);
@@ -43,7 +57,7 @@ public class NurseryManager : MonoBehaviour
     {
         foreach (NurseryCell nursery in nurseries)
         {
-            if (nursery == null)
+            if (nursery == null || !nursery.isActiveAndEnabled)
                 continue;
 
             HiveCellController hiveCell = nursery.GetComponent<HiveCellController>();
@@ -53,7 +67,7 @@ public class NurseryManager : MonoBehaviour
 
             if (hiveCell.IsBuilt &&
                 hiveCell.CellType == HiveCellController.HiveCellType.Breeding &&
-                !nursery.IsNursing)
+                !nursery.IsNursing && !nursery.IsReserved && nursery.CanProduceBee)
             {
                 return nursery;
             }
