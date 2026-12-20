@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 6804252387902711805}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -2.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -176,6 +176,7 @@ MonoBehaviour:
   parentScr: {fileID: -4085390795593838119}
   foragingDuration: 5
   carryPoint: {fileID: 7143958659429755404}
+  pollenDropPoint: {fileID: 0}
   pollenPrefab: {fileID: 3722439769261194496, guid: b22d76f226f08b44d81b6c87537464a0, type: 3}
 --- !u!114 &2533834742053059118
 MonoBehaviour:
@@ -217,7 +218,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7111532711485668672}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19774cd550e7a724cbb6f51c21322b79, type: 3}
   m_Name: 
