@@ -27,6 +27,7 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
 
     [Header("Cell Colors")]
     [SerializeField] private Color lockedColor = Color.gray;
+    [SerializeField] private Color purchasedColor = new Color(0.7f, 0.7f, 0.7f);
     [SerializeField] private Color breedingColor = new Color(0.4f, 0.7f, 1f);
     [SerializeField] private Color honeyColor = new Color(1f, 0.8f, 0.3f);
 
@@ -238,21 +239,21 @@ public class HiveCellController : MonoBehaviour, IPointerClickHandler
                 cellImage.color = lockedColor;
                 break;
 
-            default:
-                switch (CellType)
-                {
-                    case HiveCellType.Breeding:
-                        cellImage.color = breedingColor;
-                        break;
+            case HiveCellState.Purchased:
+                if (CellType == HiveCellType.None)
+                    cellImage.color = purchasedColor;
+                else if (CellType == HiveCellType.Breeding)
+                    cellImage.color = breedingColor;
+                else if (CellType == HiveCellType.Honey)
+                    cellImage.color = honeyColor;
+                break;
 
-                    case HiveCellType.Honey:
-                        cellImage.color = honeyColor;
-                        break;
-
-                    default:
-                        cellImage.color = originalColor;
-                        break;
-                }
+            case HiveCellState.UnderConstruction:
+            case HiveCellState.Built:
+                if (CellType == HiveCellType.Breeding)
+                    cellImage.color = breedingColor;
+                else if (CellType == HiveCellType.Honey)
+                    cellImage.color = honeyColor;
                 break;
         }
     }

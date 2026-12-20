@@ -111,6 +111,7 @@ MonoBehaviour:
   purchasePrice: 100
   cellImage: {fileID: 0}
   lockedColor: {r: 0, g: 0, b: 0, a: 1}
+  purchasedColor: {r: 0.38679248, g: 0.38679248, b: 0.38679248, a: 1}
   breedingColor: {r: 0.6156863, g: 1, b: 0.4862745, a: 1}
   honeyColor: {r: 1, g: 0.92156863, b: 0.4862745, a: 1}
 --- !u!114 &7614697740829128185
